@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!-- Menandakan dokumen ini menggunakan HTML5 -->
+<html lang="id">
+<head>
+    <!-- Mengatur encoding karakter agar emoji dan teks tampil normal -->
+    <meta charset="UTF-8">
+    <!-- Membuat tampilan responsif di HP maupun desktop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul tab browser -->
+    <title>Untuk Andini Restiana 🌷</title>
+    <!-- Memuat font serif romantis & sans-serif modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset margin & padding default browser */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Latar belakang gradasi senja-malam yang lembut */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2b1055 0%, #6d83d6 52%, #e8a4b8 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            padding: 20px;
+            color: #fff;
+        }
+
+        /* Wadah bintang kecil di latar belakang */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Satu titik bintang */
+        .star {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            animation: twinkle 2.5s infinite alternate;
+        }
+
+        /* Animasi kelap-kelip bintang */
+        @keyframes twinkle {
+            0% { opacity: 0.25; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Kartu utama bergaya glassmorphism */
+        .card {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 36px 28px;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.22);
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        /* Judul sapaan di bagian atas kartu */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 14px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Subjudul / instruksi mini-game */
+        .game-subtitle {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        /* Kotak indikator progres game */
+        .score-badge {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Area bermain mini-game */
+        .game-area {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background: rgba(0, 0, 0, 0.16);
+            border-radius: 18px;
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+            overflow: hidden;
+            margin-bottom: 8px;
+            user-select: none;
+        }
+
+        /* Tombol emoji tulip yang bisa diklik */
+        .tulip-target {
+            position: absolute;
+            font-size: 33px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+            animation: popIn 0.25s ease;
+        }
+
+        .tulip-target:active {
+            transform: scale(0.75);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Kotak surat dengan aksen garis vertikal di sisi kiri */
+        .letter-box {
+            font-style: italic;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.14);
+            padding: 20px 20px 20px 22px;
+            border-radius: 16px;
+            border-left: 3px solid #ffa69e;
+            line-height: 1.85;
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.95);
+            min-height: 220px;
+            margin-top: 6px;
+        }
+
+        /* Jarak antar paragraf di dalam kotak surat */
+        .letter-box p {
+            margin-bottom: 14px;
+        }
+
+        .letter-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Tombol utama di bagian bawah kartu */
+        .btn-main {
+            margin-top: 20px;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14.5px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            background: linear-gradient(90deg, #ff5e7e, #ff758f);
+            box-shadow: 0 10px 24px rgba(255, 94, 126, 0.35);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(255, 94, 126, 0.45);
+        }
+
+        /* Utilitas untuk menyembunyikan tampilan */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animasi muncul halus saat kartu surat terbuka */
+        .fade-in {
+            animation: fadeInCard 0.6s ease forwards;
+        }
+
+        @keyframes fadeInCard {
+            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Pesan penutup singkat setelah tombol diklik */
+        .closing-note {
+            margin-top: 16px;
+            font-size: 13.5px;
+            color: #fff3d6;
+        }
+
+        /* Efek emoji melayang saat tombol ditekan */
+        .floating-item {
+            position: fixed;
+            font-size: 22px;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0.8); opacity: 0.95; }
+            100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wadah bintang latar belakang -->
+    <div class="stars" id="stars"></div>
+
+    <!-- ========================================== -->
+    <!-- KARTU 1: MINI-GAME SEBELUM MEMBACA SURAT   -->
+    <!-- ========================================== -->
+    <div class="card" id="game-card">
+        <h1>Ada pesan kecil... 🌷</h1>
+        <p class="game-subtitle">
+            Sebelum membaca suratnya, tangkap <strong> bunga tulip</strong> dulu yuk!
+        </p>
+
+        <div class="score-badge">
+            Terkumpul: <span id="score">0</span> / 10 🌷
+        </div>
+
+        <div class="game-area" id="game-area">
+            <!-- Tulip akan muncul di sini lewat JavaScript -->
+        </div>
+
+        <button class="btn-main hidden" id="btn-open-letter" onclick="openLetter()">
+            Buka Suratnya 💌
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- KARTU 2: SURAT UTAMA                       -->
+    <!-- ========================================== -->
+    <div class="card hidden" id="letter-card">
+        <!-- EDIT NAMA / SAPAAN DI SINI -->
+        <h1 id="recipient-name">Haii Sayanggg, Andini Restiana 🌷</h1>
+
+        <!-- Kotak teks: isi otomatis lewat JavaScript (efek ketikan) -->
+        <div class="letter-box" id="letter-content"></div>
+
+        <!-- Tombol aksi -->
+        <button class="btn-main" id="btn-thanks" onclick="handleThanks()">Terima kasih sudah jadi rumah paling hangat buatku, Lovee Youu Sayanggg ✨</button>
+
+        <!-- Catatan kecil yang muncul setelah tombol diklik -->
+        <div class="closing-note hidden" id="closing-note">
+            Semoga harimu selalu tenang dan penuh hal baik ya. 🤍
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. EDIT KATA-KATA SURAT DI SINI
+        // ==========================================
+        const paragraphs = [
+            "Sayanggg, dari sekian banyak hal yang nggak pernah aku rencanain, ketemu dan bisa menyanyangimu adalah takdir paling indah yang pernah aku terima.",
+            "Kamu bukan cuma sekadar hadir di hari-hariku, kamu menenangkan bagian yang sering berisik, menghangatkan yang sempat dingin, dan bikin hal-hal biasa terasa punya arti.",
+            "Kalau suatu hari dunia terasa terlalu berat buatmu, ingat selalu ada satu rumah yang nggak pernah tutup pintunya untukmu: aku, yang selalu bangga dan mencintaimu."
+        ];
+
+        // ==========================================
+        // 2. MEMBUAT BINTANG LATAR BELAKANG
+        // ==========================================
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 35; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2.8 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.animationDelay = `${Math.random() * 2.5}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // ==========================================
+        // 3. LOGIKA MINI-GAME TANGKAP 5 TULIP
+        // ==========================================
+        const targetScore = 10;
+        let currentScore = 0;
+        const gameArea = document.getElementById('game-area');
+        const scoreEl = document.getElementById('score');
+        const btnOpenLetter = document.getElementById('btn-open-letter');
+        let tulipMoveTimer = null;
+
+        function spawnTulip() {
+            // Hapus tulip sebelumnya jika masih ada
+            gameArea.innerHTML = '';
+
+            if (currentScore >= targetScore) {
+                clearInterval(tulipMoveTimer);
+                gameArea.innerHTML = `
+                    <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%; padding:16px;">
+                        <div style="font-size:44px; margin-bottom:8px;">💐</div>
+                        <div style="font-size:14.5px; font-weight:600;">Yeayy! Semua tulipnya berhasil kamu tangkap!</div>
+                    </div>
+                `;
+                btnOpenLetter.classList.remove('hidden');
+                return;
+            }
+
+            const tulip = document.createElement('div');
+            tulip.classList.add('tulip-target');
+            tulip.textContent = '🌷';
+
+            // Posisi acak di dalam kotak game (aman dari tepi)
+            const maxX = gameArea.clientWidth - 48;
+            const maxY = gameArea.clientHeight - 48;
+            tulip.style.left = Math.max(10, Math.random() * maxX) + 'px';
+            tulip.style.top = Math.max(10, Math.random() * maxY) + 'px';
+
+            tulip.addEventListener('click', () => {
+                currentScore++;
+                scoreEl.textContent = currentScore;
+                clearInterval(tulipMoveTimer);
+                spawnTulip();
+                if (currentScore < targetScore) {
+                    startTulipTimer();
+                }
+            });
+
+            gameArea.appendChild(tulip);
+        }
+
+        function startTulipTimer() {
+            // Tulip berpindah tempat tiap 1.4 detik agar seru tapi tetap mudah
+            tulipMoveTimer = setInterval(() => {
+                if (currentScore < targetScore) {
+                    spawnTulip();
+                }
+            }, 1400);
+        }
+
+        // Mulai game saat halaman dibuka
+        spawnTulip();
+        startTulipTimer();
+
+        // ==========================================
+        // 4. PINDAH DARI GAME KE SURAT
+        // ==========================================
+        function openLetter() {
+            document.getElementById('game-card').classList.add('hidden');
+            const letterCard = document.getElementById('letter-card');
+            letterCard.classList.remove('hidden');
+            letterCard.classList.add('fade-in');
+
+            // Jalankan efek ketikan surat setelah surat terbuka
+            typeParagraphs();
+        }
+
+        // ==========================================
+        // 5. EFEK KETIKAN PER PARAGRAF
+        // ==========================================
+        const letterContent = document.getElementById('letter-content');
+        let pIndex = 0;
+        let cIndex = 0;
+        let currentP = null;
+
+        function typeParagraphs() {
+            if (pIndex >= paragraphs.length) return;
+
+            if (!currentP) {
+                currentP = document.createElement('p');
+                letterContent.appendChild(currentP);
+            }
+
+            const text = paragraphs[pIndex];
+            if (cIndex < text.length) {
+                currentP.textContent += text.charAt(cIndex);
+                cIndex++;
+                setTimeout(typeParagraphs, 28);
+            } else {
+                pIndex++;
+                cIndex = 0;
+                currentP = null;
+                setTimeout(typeParagraphs, 320);
+            }
+        }
+
+        // ==========================================
+        // 6. AKSI TOMBOL "TERIMA KASIH SUDAH BACA"
+        // ==========================================
+        function handleThanks() {
+            document.getElementById('closing-note').classList.remove('hidden');
+            for (let i = 0; i < 14; i++) {
+                setTimeout(spawnFloatingItem, i * 110);
+            }
+        }
+
+        function spawnFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            const icons = ['🌷', '✨', '🤍', '🌸'];
+            item.innerText = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 1.8 + 3) + 's';
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
